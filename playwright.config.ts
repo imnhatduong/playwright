@@ -45,6 +45,8 @@ export default defineConfig({
     },
   },
   timeout: 100 * 1000,
+  // Limit the number of workers on CI, use default locally
+  workers: process.env.CI ? 2 : undefined,
 
   /* Configure projects for major browsers */
   projects: [
